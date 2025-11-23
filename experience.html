@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/img/arizona_logo.png" type="image/x-icon">
+    <title>Our Services - Beauty & Wellness Treatments</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        .methodology-step .step-number {
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .methodology-step .step-content p {
+            text-align: left;
+        }
+
+        
+        .navbar-toggler {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #d4a574;
+            font-size: 24px;
+            display: none;
+        }
+
+        #menuToggle {
+            display: none;
+        }
+
+        .navbar-collapse {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: #1a1a1a;
+            padding: 20px;
+            transition: right 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #menuToggle:checked ~ .navbar-collapse {
+            right: 0;
+        }
+
+        .navbar-collapse .menu-close {
+            display: block;
+            text-align: right;
+            font-size: 36px;
+            color: #d4a574;
+            text-decoration: none;
+            line-height: 1;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .navbar-collapse ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-collapse ul li {
+            margin: 0;
+        }
+
+        .navbar-collapse ul li a {
+            display: block;
+            padding: 15px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .navbar-collapse ul li a:hover {
+            color: #d4a574;
+            background: rgba(212, 165, 116, 0.1);
+            padding-left: 20px;
+        }
+
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 998;
+            pointer-events: none;
+        }
+
+        #menuToggle:checked ~ body::after,
+        body:has(#menuToggle:checked)::after {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 1199px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .main-menu nav ul {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .navbar-collapse {
+                display: none !important;
+            }
+
+            .main-menu nav ul {
+                display: flex !important;
+                flex-direction: row;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <input type="checkbox" id="menuToggle" style="display: none;">
+
+    <header>
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="logo" data-aos="fade-down-right" data-aos-delay="100">
+                        <a href="index.html" class="header-logo-3">
+                            <img src="img/arizona_logo.png" style="width:auto; height: 150px;">
+                        </a>
+                    </div>
+
+                    <div class="mean__menu-wrapper">
+                        <div class="main-menu">
+                            <nav id="mobile-menu" aria-label="Primary">
+                                <ul>
+                                    <li><a href="index.html" data-aos="fade-down" data-aos-delay="100">Home</a></li>
+                                    <li><a href="about.html" data-aos="fade-down" data-aos-delay="300">About Us</a></li>
+                                    <li><a href="practice-areas.html" data-aos="fade-down" data-aos-delay="500">Practice Areas</a></li>
+                                    <li><a href="methodology.html" data-aos="fade-down" data-aos-delay="700">Unique Methodology</a></li>
+                                    <li><a href="team.html" data-aos="fade-down" data-aos-delay="900">Team</a></li>
+                                    <li><a href="experience.html" data-aos="fade-down" data-aos-delay="1100">Experience</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="header-right d-flex justify-content-end align-items-center">
+                        <div class="main-button d-none d-xl-block">
+                            <a href="contact.html" data-aos="fade-left" data-aos-delay="100">
+                                <span class="theme-btn">Contact Us</span>
+                                <span class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span>
+                            </a>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <span class="lang-link active">EN</span>
+                            <span class="lang-separator">|</span>
+                            <a href="uk/experience.html" class="lang-link">UA</a>
+                        </div>
+                        <div class="header__hamburger d-xl-none my-auto">
+                            <label for="menuToggle" class="navbar-toggler" aria-label="Toggle navigation">
+                                <i class="fas fa-bars"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="navbar-collapse" id="navbarToggleExternalContent">
+        <label for="menuToggle" class="menu-close">&times;</label>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="practice-areas.html">Practice Areas</a></li>
+            <li><a href="methodology.html">Unique Methodology</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <section>
+        <div class="about-us-bg" style="background-image: url('img/bg_new.png');">
+            <div class="about-us-text" data-aos="zoom-out">
+                <h1>Our Services</h1>
+                <p>Comprehensive beauty and wellness treatments for complete transformation.</p>
+            </div>
+        </div>
+
+        <div class="methodology-container">
+
+            <p data-aos="fade-down"
+                style="font-size: 1.1em; line-height: 1.6; margin-bottom: 60px; text-align: center; color: white; max-width: 900px; padding: 0 20px;">
+                Beauty Salon takes pride in providing exceptional beauty and wellness services to clients of all ages
+                and skin types. We use proven techniques and premium products to achieve outstanding results. Every
+                client receives personalized attention and professional care from our expert team.
+            </p>
+
+            <div class="methodology-step" data-aos="fade-right" data-aos-delay="100" data-aos-duration="1000">
+                <div class="step-number-container">
+                    <div class="step-number">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h3>Hair Care Services</h3>
+                    <p>
+                        Professional haircuts, coloring, perming, straightening, and hair treatments. We use
+                        high-quality products and techniques to enhance your natural beauty. Our stylists stay updated
+                        with the latest hair trends and provide personalized consultations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="methodology-step" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
+                <div class="step-number-container">
+                    <div class="step-number">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h3>Facial Care and Skincare</h3>
+                    <p>
+                        Professional facials, peels, masks, and skincare treatments for all skin types. We provide
+                        solutions for acne, aging, dry skin, and sensitivity issues. Our aestheticians use premium
+                        skincare products and the latest techniques.
+                    </p>
+                </div>
+            </div>
+
+            <div class="methodology-step" data-aos="fade-right" data-aos-delay="300" data-aos-duration="1000">
+                <div class="step-number-container">
+                    <div class="step-number">
+                        <i class="fa-solid fa-hand"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h3>Nails and Manicure/Pedicure</h3>
+                    <p>
+                        Manicures, pedicures, gel nails, nail art, and nail extensions. We offer designs for all
+                        occasions and use hypoallergenic, safe materials. Our nail specialists create beautiful and
+                        long-lasting designs.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="section-line">
+    </section>
+
+    <section class="consultation">
+        <div class="wrapper">
+            <h1 class="consultation__title" data-aos="fade-down" data-aos-duration="1000">
+                Book Your Service Today
+                <p data-aos="zoom-out" data-aos-duration="1000">Fill out the form below and we'll get back to you within
+                    24 hours!</p>
+            </h1>
+
+            <div class="search-container">
+
+                <div class="input-group" data-aos="fade-up" data-aos-delay="100">
+                    <input type="text" id="name" name="name" class="search-input" placeholder=" " required />
+                    <label class="label" for="name">Name</label>
+                </div>
+
+                <div class="input-group" data-aos="fade-up" data-aos-delay="200">
+                    <input type="email" id="email" name="email" class="search-input" placeholder=" " required />
+                    <label class="label" for="email">E-mail</label>
+                </div>
+
+                <div class="input-group" data-aos="fade-up" data-aos-delay="300">
+                    <input type="tel" id="phone" name="phone" class="search-input" placeholder=" " required />
+                    <label class="label" for="phone">Phone number</label>
+                </div>
+
+                <div class="input-group" data-aos="fade-up" data-aos-delay="400">
+                    <input type="text" id="question" name="question" class="search-input" placeholder=" " required />
+                    <label class="label" for="question">Message</label>
+                </div>
+
+                <button class="bt" data-aos="fade-up" data-aos-delay="500">
+                    <span class="msg" id="msg"></span>
+                    SEND
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <hr class="section-line">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <h2>Beauty Salon</h2>
+                </div>
+                <p class="footer-phone">+380 (67) 290-12-20</p>
+                <p class="footer-social">Viber, Telegram</p>
+                <p class="footer-address">
+                    Odessa, Sadovaya Street, 3
+                </p>
+                <a href="#" class="footer-mail">salon@gmail.com</a>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="/index.html">Home</a>
+                    <a href="/about.html">About Us</a>
+                    <a href="/practice-areas.html">Practice Areas</a>
+                    <a href="/experience.html">Experience</a>
+                </div>
+                <div class="footer-column">
+                    <a href="/methodology.html">Unique Methodology</a>
+                    <a href="/team.html">Team</a>
+                    <a href="/contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" class="footer-icon"><img src="img/facebook.svg" alt="Facebook" /></a>
+                <a href="#" class="footer-icon">
+                    <img src="img/google.svg" alt="Google+" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>

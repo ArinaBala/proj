@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/img/arizona_logo.png" type="image/x-icon">
+    <title>Послуги | Beauty Salon - Повний спектр красоти та догляду</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+
+        .practice-card {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin-bottom: 60px;
+        }
+
+        .practice-card-image {
+            flex: 0 0 300px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .practice-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .practice-card-content {
+            flex: 1;
+        }
+
+        .practice-card-content h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #d4a574;
+            margin-bottom: 15px;
+        }
+
+        .practice-card .step-number {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card2.practice-card {
+            flex-direction: row-reverse;
+        }
+
+       
+        .navbar-toggler {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #d4a574;
+            font-size: 24px;
+            display: none;
+        }
+
+        #menuToggle {
+            display: none;
+        }
+
+        .navbar-collapse {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: #1a1a1a;
+            padding: 20px;
+            transition: right 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #menuToggle:checked~.navbar-collapse {
+            right: 0;
+        }
+
+        .navbar-collapse .menu-close {
+            display: block;
+            text-align: right;
+            font-size: 36px;
+            color: #d4a574;
+            text-decoration: none;
+            line-height: 1;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .navbar-collapse ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-collapse ul li {
+            margin: 0;
+        }
+
+        .navbar-collapse ul li a {
+            display: block;
+            padding: 15px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .navbar-collapse ul li a:hover {
+            color: #d4a574;
+            background: rgba(212, 165, 116, 0.1);
+            padding-left: 20px;
+        }
+
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 998;
+            pointer-events: none;
+        }
+
+        #menuToggle:checked~body::after,
+        body:has(#menuToggle:checked)::after {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 1199px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .main-menu nav ul {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .navbar-collapse {
+                display: none !important;
+            }
+
+            .main-menu nav ul {
+                display: flex !important;
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 850px) {
+
+            .practice-card,
+            .card2.practice-card {
+                flex-direction: column;
+                max-width: 600px;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                border-left: none;
+                border-right: none;
+                border-top: 4px solid #d4a574;
+                padding-top: 30px;
+                gap: 30px;
+            }
+
+            .practice-card-image {
+                width: 100%;
+                height: 250px;
+                flex: none;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <input type="checkbox" id="menuToggle" style="display: none;">
+
+    <header>
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="logo" data-aos="fade-down-right" data-aos-delay="100">
+                        <a href="index.html" class="header-logo-3">
+                            <img src="img/arizona_logo.png" style="width:auto; height: 150px;">
+                        </a>
+                    </div>
+
+                    <div class="mean__menu-wrapper">
+                        <div class="main-menu">
+                            <nav id="mobile-menu" aria-label="Primary">
+                                <ul>
+                                    <li><a href="index.html" data-aos="fade-down" data-aos-delay="100">Головна</a></li>
+                                    <li><a href="about.html" data-aos="fade-down" data-aos-delay="300">Про нас</a></li>
+                                    <li><a href="practice-areas.html" data-aos="fade-down" data-aos-delay="500">Сфери
+                                            практики</a></li>
+                                    <li><a href="methodology.html" data-aos="fade-down" data-aos-delay="700">Унікальна
+                                            методологія</a></li>
+                                    <li><a href="team.html" data-aos="fade-down" data-aos-delay="900">Команда</a></li>
+                                    <li><a href="experience.html" data-aos="fade-down"
+                                            data-aos-delay="1100">Досвід</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="header-right d-flex justify-content-end align-items-center">
+                        <div class="main-button d-none d-xl-block" data-aos="fade-left" data-aos-delay="100">
+                            <a href="contact.html">
+                                <span class="theme-btn">Зв'язатися</span> <span class="arrow-btn"><i
+                                        class="fa-regular fa-arrow-up-right"></i></span>
+                            </a>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <a href="../practice-areas.html" class="lang-link">EN</a> <span
+                                class="lang-separator">|</span>
+                            <span class="lang-link active">UA</span>
+                        </div>
+
+                        <div class="header__hamburger d-xl-none my-auto">
+                            <label for="menuToggle" class="navbar-toggler" aria-label="Перемкнути навігацію">
+                                <i class="fas fa-bars"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="navbar-collapse" id="navbarToggleExternalContent">
+        <label for="menuToggle" class="menu-close">&times;</label>
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="practice-areas.html">Сфери практики</a></li>
+            <li><a href="methodology.html">Унікальна методологія</a></li>
+            <li><a href="team.html">Команда</a></li>
+            <li><a href="experience.html">Досвід</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+
+    <section>
+        <div class="about-us-bg" style="background-image: url('img/bg_new.png');">
+            <div class="about-us-text" data-aos="zoom-out">
+                <h1>Послуги красоти</h1>
+                <p>Повний спектр послуг красоти та догляду для клієнтів всіх типів.</p>
+            </div>
+        </div>
+
+        <div class="cards-layout">
+
+            <p
+                style="font-size: 1.1em; line-height: 1.6; margin-bottom: 50px; text-align: center; color: white; max-width: 900px; padding: 0 20px;">
+                Beauty Salon пропонує повний спектр послуг красоти та якісного догляду. Наші ключові послуги включають:
+            </p>
+
+            <div class="card card1 practice-card" data-aos="fade-right" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/hair.jpg" alt="Послуги стрижок та укладання">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">01</div>
+                    <h3>Послуги стрижок та укладання</h3>
+                    <p>
+                        Професійні послуги стрижок та укладання волосся для всіх типів волос і стилів. Наші досвідчені
+                        перукарі працюють з якісними матеріалами та найсучаснішими методами. Ми пропонуємо все: від
+                        класичних стилів до найсучаснішого дизайну волосся. Кожна послуга виконується з особливою
+                        увагою та урахуванням особливостей ваших волос.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card2 practice-card" data-aos="fade-left" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/spa.jpg" alt="Послуги фарбування волосся">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">02</div>
+                    <h3>Послуги фарбування волосся</h3>
+                    <p>
+                        Професійні послуги фарбування волосся від найпростіших змін кольору до складних техник
+                        мелірування та балаяжа. Ми використовуємо тільки якісні барвники та дотримуємося найсучасніших
+                        технік фарбування. Наші колористи допоможуть вам вибрати ідеальний колір, який гармонійно
+                        доповнюватиме вашу зовнішність та буде тривко утримуватись.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card1 practice-card" data-aos="fade-right" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/nails.jpg" alt="Послуги догляду за обличчям">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">03</div>
+                    <h3>Послуги догляду за обличчям</h3>
+                    <p>
+                        Комплексні послуги професійного догляду за обличчям, включаючи чищення, пілінги, маски та
+                        спеціалізовані процедури для різних типів шкіри. Наші еспертизи косметолога дозволяє розробити
+                        для вас індивідуальну схему догляду, яка буде найкраще працювати для вашої шкіри. Ми
+                        використовуємо тільки гіпоалергенні та натуральні матеріали найвищої якості, щоб гарантувати
+                        безпеку та ефективність процедур.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card2 practice-card" data-aos="fade-left" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/hair2.jpg" alt="Послуги манікюру та педикюру">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">04</div>
+                    <h3>Послуги манікюру та педикюру</h3>
+                    <p>
+                        Професійні послуги манікюру та педикюру для творчого дизайну нігтів. Ми работаємо з найвищої
+                        якості матеріалами включаючи гель-лак, традиційний лак та дизайнерський верх. Наші спеціалісти
+                        з дизайну нігтів створять для вас унікальний дизайн та забезпечать триваль результат, який буде
+                        вас радувати протягом декількох тижнів.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card1 practice-card" data-aos="fade-right" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/hair3.jpg" alt="Послуги макіяжу та візажу">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">05</div>
+                    <h3>Послуги макіяжу та візажу</h3>
+                    <p>
+                        Професійні послуги макіяжу та візажу для будь-якого випадку: від щоденного макіяжу до
+                        вишуканого макіяжу для спеціальних подій, весіль, фотосесій та професійних фотографій. Наші
+                        візажисти мають великий досвід роботи з різними типами шкіри та кольорів, а також пропонуватимуть
+                        поради щодо правильного вибору косметики та тривалості результату.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card2 practice-card" data-aos="fade-left" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/12.jpg" alt="Послуги спа та масажу">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">06</div>
+                    <h3>Послуги спа та масажу</h3>
+                    <p>
+                        Розслабляючий та оздоровлюючи масаж та спа-процедури для відновлення сили. Ми пропонуємо
+                        релаксаційний масаж, лікуваль масаж, масаж лиця та спеціалізовані спа-процедури з використанням
+                        натуральних масел та кремів. Наші майстри допоможуть вам знайти розслаблення та спокій, які
+                        необхідні для вашого здоров'я та благополуччя.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card1 practice-card" data-aos="fade-right" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/face.jpg" alt="Послуги розслаблення">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">07</div>
+                    <h3>Послуги розслаблення та оздоровлення</h3>
+                    <p>
+                        Комплексна програма розслаблення та оздоровлення для всього організму. Ми пропонуємо
+                        комбіновані пакети послуг, які включають масаж, спа-процедури, обгортання, а також консультації
+                        з питань здоров'я та красоти. Наш голістичний підхід до красоти та здоров'я спрямований на те,
+                        щоб ви почувалися найкраще, як фізично, так і психологічно.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card2 practice-card" data-aos="fade-left" data-aos-delay="100" data-aos-duration="500">
+                <div class="practice-card-image">
+                    <img src="img/face.jpg" alt="Спеціалізовані процедури красоти">
+                </div>
+                <div class="practice-card-content">
+                    <div class="step-number">08</div>
+                    <h3>Спеціалізовані послуги красоти</h3>
+                    <p>
+                        Спеціалізовані послуги красоти для різних типів шкіри та волосся. Ми пропонуємо виправлення
+                        кольору, восстановлення волосся, процедури проти старіння, лікування проблемної шкіри та інші
+                        спеціалізовані послуги. Наш персонал постійно вдосконалює свої навички та слідкує за останніми
+                        трендами в індустрії красоти, щоб забезпечити вам найкращі послуги.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <hr class="section-line">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <h2>Beauty Salon</h2>
+                </div>
+                <p class="footer-phone">+380 (67) 290-12-20</p>
+                <p class="footer-social">Viber, Telegram</p>
+                <p class="footer-address">
+                    м. Одеса, вул. Садова, 3</p>
+                <a href="#" class="footer-mail">salon@gmail.com</a>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="/index.html">Головна</a>
+                    <a href="/about.html">Про нас</a>
+                    <a href="/practice-areas.html">Сфери практики</a>
+                    <a href="/experience.html">Досвід</a>
+                </div>
+                <div class="footer-column">
+                    <a href="/methodology.html">Унікальна методологія</a>
+                    <a href="/team.html">Команда</a>
+                    <a href="/contact.html">Контакти</a>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" class="footer-icon"><img src="img/facebook.svg" alt="Facebook" /></a>
+                <a href="#" class="footer-icon">
+                    <img src="img/google.svg" alt="Google+" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>

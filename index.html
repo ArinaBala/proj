@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/img/arizona_logo.png" type="image/x-icon">
+    <title>Beauty Salon - Professional Beauty & Wellness Services</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<style>
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .manifest {
+        padding: 80px 20px;
+    }
+
+    .manifest__wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .manifest__title {
+        font-family: "Poiret One", cursive;
+        color: #ffffff;
+        font-size: 38px;
+        text-align: center;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+    }
+
+    .manifest__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+    }
+
+    .manifest__item {
+        background: rgba(212, 165, 116, 0.08);
+        border: 1px solid rgba(212, 165, 116, 0.3);
+        border-radius: 14px;
+        padding: 26px;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .manifest__item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+    }
+
+    .manifest__icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 16px;
+    }
+
+    .manifest__icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .manifest__heading {
+        color: #d4a574;
+        font-weight: 600;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .manifest__text {
+        color: #f0f0f0;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    .manifest__proof {
+        margin-top: 14px;
+        font-size: 14px;
+        letter-spacing: .3px;
+        color: #c9956b;
+        opacity: .9;
+    }
+
+    .home-bg {
+        background-image: url("../img/bg_new.png");
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .home-logo img {
+        justify-content: center;
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+    }
+
+   
+    .navbar-toggler {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        color: #d4a574;
+        font-size: 24px;
+        display: none;
+    }
+
+    #menuToggle {
+        display: none;
+    }
+
+    .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #1a1a1a;
+        padding: 20px;
+        transition: right 0.3s ease;
+        z-index: 999;
+        overflow-y: auto;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    #menuToggle:checked ~ .navbar-collapse {
+        right: 0;
+    }
+
+    .navbar-collapse .menu-close {
+        display: block;
+        text-align: right;
+        font-size: 36px;
+        color: #d4a574;
+        text-decoration: none;
+        line-height: 1;
+        margin-bottom: 30px;
+        cursor: pointer;
+    }
+
+    .navbar-collapse ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar-collapse ul li {
+        margin: 0;
+    }
+
+    .navbar-collapse ul li a {
+        display: block;
+        padding: 15px;
+        color: #fff;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .navbar-collapse ul li a:hover {
+        color: #d4a574;
+        background: rgba(212, 165, 116, 0.1);
+        padding-left: 20px;
+    }
+
+ 
+    body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 998;
+        pointer-events: none;
+    }
+
+    #menuToggle:checked ~ body::after,
+    body:has(#menuToggle:checked)::after {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    @media (max-width: 1199px) {
+        .navbar-toggler {
+            display: block;
+        }
+
+        .main-menu nav ul {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .navbar-collapse {
+            display: none !important;
+        }
+
+        .main-menu nav ul {
+            display: flex !important;
+            flex-direction: row;
+        }
+    }
+
+    @media (max-width: 1020px) {
+        .manifest__grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .manifest__title {
+            font-size: 34px;
+            margin-bottom: 32px;
+        }
+
+        .manifest__item {
+            padding: 22px;
+        }
+
+        .manifest__heading {
+            font-size: 20px;
+        }
+
+        .manifest__text {
+            font-size: 15px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .manifest__grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .manifest {
+            padding: 60px 18px;
+        }
+
+        .manifest__title {
+            font-size: 30px;
+            margin-bottom: 28px;
+        }
+
+        .manifest__item {
+            padding: 20px;
+        }
+
+        .manifest__icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 14px;
+        }
+
+        .manifest__heading {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .manifest__text {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .manifest__proof {
+            font-size: 13px;
+        }
+    }
+
+    @media (max-width: 430px) {
+        .manifest {
+            padding: 50px 14px;
+        }
+
+        .manifest__title {
+            font-size: 26px;
+        }
+
+        .manifest__item {
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .manifest__icon {
+            width: 44px;
+            height: 44px;
+        }
+
+        .manifest__heading {
+            font-size: 17px;
+        }
+
+        .manifest__text {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<body>
+    <input type="checkbox" id="menuToggle" style="display: none;">
+
+    <header>
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="logo" data-aos="fade-down-right" data-aos-delay="100">
+                        <a href="index.html" class="header-logo-3">
+                            <img src="img/arizona_logo.png" style="width:auto; height: 150px;">
+                        </a>
+                    </div>
+
+                    <div class="mean__menu-wrapper">
+                        <div class="main-menu">
+                            <nav id="mobile-menu" aria-label="Primary">
+                                <ul>
+                                    <li><a href="index.html" data-aos="fade-down" data-aos-delay="100">Home</a></li>
+                                    <li><a href="about.html" data-aos="fade-down" data-aos-delay="300">About Us</a></li>
+                                    <li><a href="practice-areas.html" data-aos="fade-down" data-aos-delay="500">Practice Areas</a></li>
+                                    <li><a href="methodology.html" data-aos="fade-down" data-aos-delay="700">Unique Methodology</a></li>
+                                    <li><a href="team.html" data-aos="fade-down" data-aos-delay="900">Team</a></li>
+                                    <li><a href="experience.html" data-aos="fade-down" data-aos-delay="1100">Experience</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="header-right d-flex justify-content-end align-items-center">
+                        <div class="main-button d-none d-xl-block">
+                            <a href="contact.html" data-aos="fade-left" data-aos-delay="100">
+                                <span class="theme-btn">Contact Us</span>
+                                <span class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span>
+                            </a>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <span class="lang-link active">EN</span>
+                            <span class="lang-separator">|</span>
+                            <a href="uk/experience.html" class="lang-link">UA</a>
+                        </div>
+                        <div class="header__hamburger d-xl-none my-auto">
+                            <label for="menuToggle" class="navbar-toggler" aria-label="Toggle navigation">
+                                <i class="fas fa-bars"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="navbar-collapse" id="navbarToggleExternalContent">
+        <label for="menuToggle" class="menu-close">&times;</label>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="practice-areas.html">Practice Areas</a></li>
+            <li><a href="methodology.html">Unique Methodology</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="home-bg" src="img/bg_new.png">
+        <div class="about-us-text" data-aos="zoom-out">
+            <h2>Arizona Royal Beauty</h2>
+            <hr />
+        </div>
+    </div>
+
+    <section class="manifest">
+        <div class="manifest__wrapper">
+            <h2 class="manifest__title" data-aos="zoom-in" data-aos-duration="1000">What We Offer</h2>
+            <div class="manifest__grid">
+                <article class="manifest__item" data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">
+                    <div class="manifest__icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img">
+                            <g fill="none" stroke="#d4a574" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="10" y="50" width="44" height="4" />
+                                <line x1="16" y1="20" x2="16" y2="50" />
+                                <line x1="24" y1="20" x2="24" y2="50" />
+                                <line x1="40" y1="20" x2="40" y2="50" />
+                                <line x1="48" y1="20" x2="48" y2="50" />
+                                <rect x="10" y="16" width="44" height="4" />
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="manifest__heading">Professional Beauty Services</h3>
+                    <p class="manifest__text">
+                        Beauty Salon offers comprehensive beauty and wellness services delivered by highly skilled
+                        specialists. We provide professional haircare, skincare, nail art, makeup, massage therapy, and
+                        spa treatments using premium products.
+                    </p>
+                    <p class="manifest__proof">6+ service categories • 15+ specialists</p>
+                </article>
+
+                <article class="manifest__item" data-aos="fade-up" data-aos-delay="400" data-aos-duration="600">
+                    <div class="manifest__icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img">
+                            <g fill="none" stroke="#d4a574" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 36l8 6c3 2 7 1 9-2l7-9" />
+                                <path d="M10 30l10-8 10 8 10-8 10 8" />
+                                <path d="M22 36l-4 6M42 36l4 6" />
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="manifest__heading">Innovation & Premium Quality</h3>
+                    <p class="manifest__text">
+                        We use innovative beauty techniques and premium international cosmetics and products. Our
+                        commitment to quality and client satisfaction ensures exceptional results that exceed
+                        expectations.
+                    </p>
+                    <p class="manifest__proof">Premium brands • Latest techniques • Client satisfaction first</p>
+                </article>
+
+                <article class="manifest__item" data-aos="fade-up" data-aos-delay="600" data-aos-duration="600">
+                    <div class="manifest__icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img">
+                            <g fill="none" stroke="#d4a574" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M32 6L54 14v16c0 12-10 24-22 28C20 54 10 42 10 30V14z" />
+                                <path d="M22 30l8 8 14-14" />
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="manifest__heading">Comfort & Relaxation</h3>
+                    <p class="manifest__text">
+                        Our modern, welcoming salon creates the perfect atmosphere for beauty and wellness. We provide
+                        personalized attention, comfortable facilities, and a relaxing environment for your complete
+                        transformation experience.
+                    </p>
+                    <p class="manifest__proof">Modern facilities • Personalized care • Relaxing atmosphere</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <hr class="section-line">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <h2>Beauty Salon</h2>
+                </div>
+                <p class="footer-phone">+380 (67) 290-12-20</p>
+                <p class="footer-social">Viber, Telegram</p>
+                <p class="footer-address">
+                    Odessa, Sadovaya Street, 3
+                </p>
+                <a href="#" class="footer-mail">salon@gmail.com</a>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="/index.html">Home</a>
+                    <a href="/about.html">About Us</a>
+                    <a href="/practice-areas.html">Practice Areas</a>
+                    <a href="/experience.html">Experience</a>
+                </div>
+                <div class="footer-column">
+                    <a href="/methodology.html">Unique Methodology</a>
+                    <a href="/team.html">Team</a>
+                    <a href="/contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" class="footer-icon"><img src="img/facebook.svg" alt="Facebook" /></a>
+                <a href="#" class="footer-icon"><img src="img/google.svg" alt="Google+" /></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

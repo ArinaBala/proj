@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/img/arizona_logo.png" type="image/x-icon">
+    <title>Контакти | Beauty Salon - Запись на приемок</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        .contact-info-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-intro-text {
+            font-size: 1.1em;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            color: #f0f0f0;
+        }
+
+        .contact-cards-row {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background-color: #2a2a2a;
+            border: 1px solid #d4a574;
+            border-radius: 8px;
+            padding: 30px 25px;
+            flex: 1 1 300px;
+            max-width: 360px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .contact-card .icon {
+            font-size: 42px;
+            color: #d4a574;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #f0f0f0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a:hover {
+            color: #d4a574;
+        }
+
+        .contact-card b {
+            color: #d4a574;
+            font-weight: 600;
+        }
+
+        .map {
+            width: 100%;
+            margin-top: 60px;
+        }
+
+        .map__block {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .map__block iframe {
+            width: 100%;
+            height: 450px;
+            border: 2px solid #d4a574;
+            border-radius: 8px;
+            display: block;
+        }
+
+       
+        .navbar-toggler {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #d4a574;
+            font-size: 24px;
+            display: none;
+        }
+
+        #menuToggle {
+            display: none;
+        }
+
+        .navbar-collapse {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: #1a1a1a;
+            padding: 20px;
+            transition: right 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #menuToggle:checked ~ .navbar-collapse {
+            right: 0;
+        }
+
+        .navbar-collapse .menu-close {
+            display: block;
+            text-align: right;
+            font-size: 36px;
+            color: #d4a574;
+            text-decoration: none;
+            line-height: 1;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .navbar-collapse ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-collapse ul li {
+            margin: 0;
+        }
+
+        .navbar-collapse ul li a {
+            display: block;
+            padding: 15px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .navbar-collapse ul li a:hover {
+            color: #d4a574;
+            background: rgba(212, 165, 116, 0.1);
+            padding-left: 20px;
+        }
+
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 998;
+            pointer-events: none;
+        }
+
+        #menuToggle:checked ~ body::after,
+        body:has(#menuToggle:checked)::after {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 1199px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .main-menu nav ul {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .navbar-collapse {
+                display: none !important;
+            }
+
+            .main-menu nav ul {
+                display: flex !important;
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <input type="checkbox" id="menuToggle" style="display: none;">
+
+    <header>
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="logo" data-aos="fade-down-right" data-aos-delay="100">
+                        <a href="index.html" class="header-logo-3">
+                            <img src="img/arizona_logo.png" style="width:auto; height: 150px;">
+                        </a>
+                    </div>
+
+                    <div class="mean__menu-wrapper">
+                        <div class="main-menu">
+                            <nav id="mobile-menu" aria-label="Primary">
+                                <ul>
+                                    <li><a href="index.html" data-aos="fade-down" data-aos-delay="100">Головна</a></li>
+                                    <li><a href="about.html" data-aos="fade-down" data-aos-delay="300">Про нас</a></li>
+                                    <li><a href="practice-areas.html" data-aos="fade-down" data-aos-delay="500">Сфери практики</a></li>
+                                    <li><a href="methodology.html" data-aos="fade-down" data-aos-delay="700">Унікальна методологія</a></li>
+                                    <li><a href="team.html" data-aos="fade-down" data-aos-delay="900">Команда</a></li>
+                                    <li><a href="experience.html" data-aos="fade-down" data-aos-delay="1100">Досвід</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="header-right d-flex justify-content-end align-items-center">
+                        <div class="main-button d-none d-xl-block">
+                            <a href="contact.html" data-aos="fade-left" data-aos-delay="100">
+                                <span class="theme-btn">Зв'язатися з нами</span> 
+                                <span class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span>
+                            </a>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <a href="../contact.html" class="lang-link">EN</a>
+                            <span class="lang-separator">|</span>
+                            <span class="lang-link active">UA</span>
+                        </div>
+
+                        <div class="header__hamburger d-xl-none my-auto">
+                            <label for="menuToggle" class="navbar-toggler" aria-label="Перемкнути навігацію">
+                                <i class="fas fa-bars"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="navbar-collapse" id="navbarToggleExternalContent">
+        <label for="menuToggle" class="menu-close">&times;</label>
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="practice-areas.html">Сфери практики</a></li>
+            <li><a href="methodology.html">Унікальна методологія</a></li>
+            <li><a href="team.html">Команда</a></li>
+            <li><a href="experience.html">Досвід</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+
+    <section>
+        <div class="about-us-bg" style="background-image: url('img/bg_new.png');">
+            <div class="about-us-text" data-aos="zoom-out">
+                <h1>Наші контакти</h1>
+                <p>Запишіться на прийом до нашої команди майстрів.</p>
+            </div>
+        </div>
+
+        <div class="contact-info-container">
+
+            <p class="contact-intro-text" data-aos="fade-down" data-aos-duration="1000">
+                Будь ласка, зв'яжіться з нами, щоб запланувати запис на прийом або дізнатися про наші послуги красоти.
+                Наш салон знаходиться за адресою: м. Одеса, вул. Садова, 3. Ми працюємо понеділок-п'ятниця з 9:00 до
+                20:00, у суботу з 10:00 до 18:00, у неділю з 11:00 до 17:00. Beauty Salon залишається повністю
+                функціональним та готовий надати вам найкращі послуги красоти. Ви можете записатися на прийом телефоном,
+                через форму на сайті або відвідати нас особисто.
+            </p>
+
+            <div class="contact-cards-row">
+
+                <div class="contact-card" data-aos="zoom-out" data-aos-duration="1000">
+                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Наша адреса</h3>
+                    <p>
+                        <b>Салон красоти Beauty Salon:</b><br>
+                        м. Одеса, вул. Садова, 3
+                    </p>
+                </div>
+
+                <div class="contact-card" data-aos="zoom-out" data-aos-duration="1000">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <h3>Зателефонуйте нам</h3>
+                    <p>Запишіться на прийом і отримайте консультацію. (Доступні Viber, Telegram)</p>
+                    <a>+380 (67) 290-12-20</a>
+                    <a>+380 (67) 290-12-20</a>
+                </div>
+
+                <div class="contact-card" data-aos="zoom-out" data-aos-duration="1000">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Напишіть нам</h3>
+                    <p>Надішліть нам свій запит на послуги красоти, і ми відповімо якнайшвидше.</p>
+                    <a href="#">beauty@salon.com</a>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="map" id="contact">
+            <hr class="section-line">
+            <div class="wrapper">
+                <div class="contact__map">
+                    <div class="map__block">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2324.3900929855736!2d30.727699907213857!3d46.48692681873673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40c631965dfc29b9%3A0xcb38625fe2099a1e!2z0JrQvtC80L_RjNGO0YLQtdGA0L3QsNGPINCQ0LrQsNC00LXQvNC40Y8g0KjQkNCT!5e1!3m2!1sru!2sua!4v1763296182038!5m2!1sru!2sua"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="consultation">
+            <div class="wrapper">
+                <h1 class="consultation__title" data-aos="fade-down" data-aos-duration="1000">
+                    Хочете зв'язатися з нами?
+                    <p data-aos="zoom-out" data-aos-duration="1000">Заповніть форму нижче, і ми зв'яжемося з вами
+                        протягом 24 годин!</p>
+                </h1>
+
+                <div class="search-container">
+                    <div class="input-group" data-aos="fade-up" data-aos-delay="100">
+                        <input type="text" id="name" name="name" class="search-input" placeholder=" " required />
+                        <label class="label" for="name">Ім'я</label>
+                    </div>
+                    <div class="input-group" data-aos="fade-up" data-aos-delay="200">
+                        <input type="email" id="email" name="email" class="search-input" placeholder=" " required />
+                        <label class="label" for="email">E-mail</label>
+                    </div>
+                    <div class="input-group" data-aos="fade-up" data-aos-delay="300">
+                        <input type="tel" id="phone" name="phone" class="search-input" placeholder=" " required />
+                        <label class="label" for="phone">Номер телефону</label>
+                    </div>
+                    <div class="input-group" data-aos="fade-up" data-aos-delay="400">
+                        <input type="text" id="question" name="question" class="search-input" placeholder=" "
+                            required />
+                        <label class="label" for="question">Повідомлення</label>
+                    </div>
+                    <button class="bt" data-aos="fade-up" data-aos-delay="500">
+                        <span class="msg" id="msg"></span>
+                        НАДІСЛАТИ
+                    </button>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <footer>
+        <hr class="section-line">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <h2>Beauty Salon</h2>
+                </div>
+                <p class="footer-phone">+380 (67) 290-12-20</p>
+                <p class="footer-social">Viber, Telegram</p>
+                <p class="footer-address">
+                    м. Одеса, вул. Садова, 3
+                </p>
+                <a href="#" class="footer-mail">salon@gmail.com</a>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="/index.html">Головна</a>
+                    <a href="/about.html">Про нас</a>
+                    <a href="/practice-areas.html">Сфери практики</a>
+                    <a href="/experience.html">Досвід</a>
+                </div>
+                <div class="footer-column">
+                    <a href="/methodology.html">Унікальна методологія</a>
+                    <a href="/team.html">Команда</a>
+                    <a href="/contact.html">Контакти</a>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" class="footer-icon"><img src="img/facebook.svg" alt="Facebook" /></a>
+                <a href="#" class="footer-icon">
+                    <img src="img/google.svg" alt="Google+" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>
